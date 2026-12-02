@@ -15,7 +15,7 @@ PICTURE: glowing mosaic of all work images fading into the dark, a giant translu
 COLOUR and TYPE: ink-navy night, cool blue type wash, images in their own colours; SUIT for all text, Plex Mono for file labels.
 LAYOUT: full-bleed mosaic hero, centred film with an arc map to the left and captions to the right, quiet vertical nav at right.
 */
-@font-face{font-family:"SUIT";font-weight:100 900;font-display:swap;src:local("SUIT Variable"),local("SUIT-Variable"),local("SUIT"),url("fonts/SUIT-Variable.woff2") format("woff2-variations"),url("fonts/SUIT-Variable.woff2") format("woff2")}
+@font-face{font-family:"SUIT";font-weight:100 900;font-display:swap;src:local("SUIT Variable"),local("SUIT-Variable"),local("SUIT"),url("SUIT-Variable.woff2") format("woff2-variations"),url("SUIT-Variable.woff2") format("woff2")}
 :root{color-scheme:dark;--bg:#06080e;--bg2:#0b0e17;--ink:#e8ebf4;--mut:#7d8598;--dim:#3a4152;--line:#1b2030;--blue:#2fc493;--key:#8ee6c0;--art:#ff6a4d;--plan:#7d95ff;--mkt:#f2c14e;
 --sans:"SUIT","Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
 --sw:clamp(300px,44vw,620px)}
@@ -548,15 +548,15 @@ const WORKS=[
 ].sort((a,b)=>a.y-b.y||a.m-b.m);
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const media=f=>f.g?GFX[f.g]():`<img src="img/${f.i}-t.jpg" alt="${esc(f.c)}" loading="lazy" decoding="async">`;
+const media=f=>f.g?GFX[f.g]():`<img src="${f.i}-t.jpg" alt="${esc(f.c)}" loading="lazy" decoding="async">`;
 const fieldsOf=t=>[...new Set(t.map(x=>TAGS[x]).filter(Boolean))];
 const fname=(w,k)=>`${w.id.toUpperCase()}_${String(k+1).padStart(2,'0')}.JPG`;
 const two=n=>String(n).padStart(2,'0');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ───────── hero wall ───────── */
-const ALL=WORKS.flatMap(w=>w.frames.filter(f=>f.i).map((f,k)=>({src:`img/${f.i}-t.jpg`,lab:fname(w,w.frames.indexOf(f))})));
-const WALL=["m3d-3-0","m3d-4-0","m3d-5-0","m3d-6-0","m3d-7-0","aimv-1-0", "army-1-0", "army-1-1", "army-1-2", "army-10-0", "army-10-1", "army-10-2", "army-2-0", "army-2-1", "army-2-2", "army-3-0", "army-3-1", "army-3-2", "army-4-0", "army-4-1", "army-4-2", "army-5-0", "army-5-1", "army-5-2", "army-6-0", "army-6-1", "army-6-2", "army-7-0", "army-7-1", "army-7-2", "army-8-0", "army-8-1", "army-8-2", "army-9-0", "army-9-1", "army-9-2", "atlas-1-0", "atlas-1-1", "ces-1-0", "ces-1-1", "ces-1-2", "intern-1-0", "intern-1-1", "intern-1-2", "intern-2-0", "intern-2-1", "intern-2-2", "intern-3-0", "intern-3-1", "intern-3-2", "intern-4-0", "intern-4-1", "intern-4-2", "intern-5-0", "intern-5-1", "intern-5-2", "m3d-1-0", "m3d-2-0", "mars-1-0", "mars-2-0", "mars-3-0", "mars-4-0", "okja-1-0", "poster-1-0", "poster-1-1", "poster-2-0", "poster-2-1", "robot-1-0", "robot-2-0", "season-1-0", "season-1-1", "season-2-0", "season-2-1", "season-3-0", "season-3-1", "season-d-0", "season-d-1", "season-s-0", "season-s-1", "season-w-0", "season-w-1", "seton-1-0", "seton-2-0", "seton-3-0", "seton-4-0", "seton-5-0", "seton-6-0", "atlas-2-0", "season-4-0"].map(n=>'w/'+n+'.jpg');
+const ALL=WORKS.flatMap(w=>w.frames.filter(f=>f.i).map((f,k)=>({src:`${f.i}-t.jpg`,lab:fname(w,w.frames.indexOf(f))})));
+const WALL=["m3d-3-0","m3d-4-0","m3d-5-0","m3d-6-0","m3d-7-0","aimv-1-0", "army-1-0", "army-1-1", "army-1-2", "army-10-0", "army-10-1", "army-10-2", "army-2-0", "army-2-1", "army-2-2", "army-3-0", "army-3-1", "army-3-2", "army-4-0", "army-4-1", "army-4-2", "army-5-0", "army-5-1", "army-5-2", "army-6-0", "army-6-1", "army-6-2", "army-7-0", "army-7-1", "army-7-2", "army-8-0", "army-8-1", "army-8-2", "army-9-0", "army-9-1", "army-9-2", "atlas-1-0", "atlas-1-1", "ces-1-0", "ces-1-1", "ces-1-2", "intern-1-0", "intern-1-1", "intern-1-2", "intern-2-0", "intern-2-1", "intern-2-2", "intern-3-0", "intern-3-1", "intern-3-2", "intern-4-0", "intern-4-1", "intern-4-2", "intern-5-0", "intern-5-1", "intern-5-2", "m3d-1-0", "m3d-2-0", "mars-1-0", "mars-2-0", "mars-3-0", "mars-4-0", "okja-1-0", "poster-1-0", "poster-1-1", "poster-2-0", "poster-2-1", "robot-1-0", "robot-2-0", "season-1-0", "season-1-1", "season-2-0", "season-2-1", "season-3-0", "season-3-1", "season-d-0", "season-d-1", "season-s-0", "season-s-1", "season-w-0", "season-w-1", "seton-1-0", "seton-2-0", "seton-3-0", "seton-4-0", "seton-5-0", "seton-6-0", "atlas-2-0", "season-4-0"].map(n=>n+'.jpg');
 const wall=document.querySelector('.wall'),labels=document.querySelector('.labels');
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 function buildWall(){seed=7;const vw=innerWidth,vh=innerHeight;const tw=vw<640?38:vw<1000?54:68,tg=vw<640?5:7;
@@ -706,7 +706,7 @@ function openWork(id,fromHash){const i=WORKS.findIndex(w=>w.id===id);if(i<0)retu
  <div class="kv">${w.kv.map(([k,v])=>`<div><b>${esc(k)}</b>${esc(v)}</div>`).join('')}</div>
  <ul class="secs">${w.secs.map(([k,v])=>`<li><b>${esc(k)}</b><p>${esc(v)}</p></li>`).join('')}</ul>
  ${w.video?`<a class="vid" href="${w.video}" target="_blank" rel="noopener"><span class="vp">${media(w.frames[0])}<i aria-hidden="true"></i></span><span class="vt"><b>영상 보기</b><em>YouTube에서 열립니다 ↗</em></span></a>`:''}
- <div class="gal${w.port?' port':''}">${w.gal.map(([src,c,k])=>`<figure class="${k==='w'?'wide':''}">${src.startsWith('g:')?GFX[src.slice(2)]():src.startsWith('vid:')?`<video src="img/${src.slice(4)}.mp4" autoplay muted loop playsinline aria-label="${esc(c)}"></video>`:`<img src="img/${src}.jpg" alt="${esc(c||w.title)}" loading="lazy" decoding="async">`}</figure>`).join('')}</div>`;
+ <div class="gal${w.port?' port':''}">${w.gal.map(([src,c,k])=>`<figure class="${k==='w'?'wide':''}">${src.startsWith('g:')?GFX[src.slice(2)]():src.startsWith('vid:')?`<video src="${src.slice(4)}.mp4" autoplay muted loop playsinline aria-label="${esc(c)}"></video>`:`<img src="${src}.jpg" alt="${esc(c||w.title)}" loading="lazy" decoding="async">`}</figure>`).join('')}</div>`;
  if(!lt.classList.contains('open')){lt.classList.add('open');document.body.style.overflow='hidden'}
  lt.scrollTop=0;if(!fromHash&&location.hash!=='#w-'+id)history.replaceState(null,'','#w-'+id);
  document.getElementById('lt-x').focus({preventScroll:true})}
@@ -725,7 +725,7 @@ const NODES=[{c:'art',x:90,y:120,t:'캐릭터 모델링',th:'mars-4',w:'mars',k:
 proc.querySelector('svg').innerHTML=RAYS.map(([c,p])=>`<line class="ray" pathLength="1" x1="${O[0]}" y1="${O[1]}" x2="${p[0]}" y2="${p[1]}" stroke="${FIELD[c].c}" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`).join('')+
  NODES.map(n=>`<line class="ray" pathLength="1" x1="${O[0]}" y1="${O[1]}" x2="${n.x}" y2="${n.y}" stroke="#5a6275" stroke-width="1" vector-effect="non-scaling-stroke"/>`).join('')+`<circle cx="${O[0]}" cy="${O[1]}" r="4" fill="#e8ebf4"/>`;
 proc.insertAdjacentHTML('beforeend',NODES.map(n=>{let s=`<span class="nd${n.r?' rt':''}" style="left:${n.x/10}%;top:${n.y/6.2}%"><i style="background:${FIELD[n.c].c}"></i>${n.t}</span>`;
- const x=O[0]+(n.x-O[0])*n.k,y=O[1]+(n.y-O[1])*n.k,w=WORKS.find(v=>v.id===n.w);s+=`<button type="button" class="th" data-id="${w.id}" style="left:${x/10}%;top:${y/6.2}%" aria-label="${esc(n.t)} — ${esc(w.title)}"><span class="fp">${n.g?GFX[n.g]():`<img src="img/${n.th}-t.jpg" alt="" loading="lazy">`}</span></button>`;return s}).join('')+`<span class="org" style="left:${O[0]/10}%;top:${O[1]/6.2}%">HYEMEE</span>`);
+ const x=O[0]+(n.x-O[0])*n.k,y=O[1]+(n.y-O[1])*n.k,w=WORKS.find(v=>v.id===n.w);s+=`<button type="button" class="th" data-id="${w.id}" style="left:${x/10}%;top:${y/6.2}%" aria-label="${esc(n.t)} — ${esc(w.title)}"><span class="fp">${n.g?GFX[n.g]():`<img src="${n.th}-t.jpg" alt="" loading="lazy">`}</span></button>`;return s}).join('')+`<span class="org" style="left:${O[0]/10}%;top:${O[1]/6.2}%">HYEMEE</span>`);
 document.querySelector('.plist').innerHTML=NODES.map(n=>`<li><i style="background:${FIELD[n.c].c}"></i>${n.t}<span style="margin-left:auto;color:var(--mut);font-size:13px">${FIELD[n.c].n}</span></li>`).join('');
 proc.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)openWork(b.dataset.id)});
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){proc.classList.add('on');io.disconnect()}}),{threshold:.3});io.observe(proc);
